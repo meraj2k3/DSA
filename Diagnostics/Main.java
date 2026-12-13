@@ -1,4 +1,3 @@
-package Diagnostics;
 import java.util.*;
 
 public class Main {
@@ -11,6 +10,17 @@ public class Main {
             arr[low] = arr[high];
             arr[high] = temp;
             low++; high--;
+        }
+    }
+
+    static void reverseRange(int[] arr, int i, int j) {
+        if(arr.length == 0) return;
+        int low=0, high=arr.length - 1;
+        while(i < j) {
+            int temp = arr[i];
+            arr[i] = arr[j];
+            arr[j] = temp;
+            i++; j--;
         }
     }
 
@@ -60,7 +70,7 @@ public class Main {
         int n = arr.length;
         int left=0, right;
         for(right=0; right<n; right++) {
-            if(arr[right] == 0) {
+            if(arr[right] != 0) {
                 int temp = arr[right];
                 arr[right]=arr[left];
                 arr[left]=temp;
@@ -69,16 +79,64 @@ public class Main {
         }
     }
 
+    static boolean isPalindrome(String s) {
+        int low=0, high=s.length()-1;
+        while(low < high) {
+            while (low < high && !Character.isLetterOrDigit(s.charAt(low)))  low++;
+            while (low < high && !Character.isLetterOrDigit(s.charAt(high))) high--;
+            if(Character.isLetterOrDigit(s.charAt(low)) && Character.isLetterOrDigit(s.charAt(high))) {
+                if(Character.toLowerCase(s.charAt(low)) != Character.toLowerCase(s.charAt(high))) {
+                    return false;
+                }
+                else {
+                    low++; high--;
+                }  
+            }
+        }
+        return true;
+    }
+
+    static void simpleRotateRightByK(int[] arr, int k) {
+        int n=arr.length;
+        if(n==0) return;
+        k = k%n;
+        if(k==0) return;
+        int[] a = new int[n];
+        for(int i=0; i<k; i++) {
+            a[i]=arr[n-k+i];
+        }
+        for(int i=k; i<n; i++) {
+            a[i] = arr[i-k];
+        }
+        for(int i=0; i<n; i++) {
+            arr[i]=a[i];
+        }
+    }
+
+    static void rotateRightByK(int[] arr, int k) {
+        int n=arr.length;
+        if(n==0) return;
+        k = k%n;
+        if(k==0) return;
+        reverseRange(arr, 0, n-k-1);
+        reverseRange(arr, n-k, n-1);
+        reverseRange(arr, 0, n-1);
+    }
+
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        int n = sc.nextInt();
+        System.out.println("Enter k: ");
+        int k=sc.nextInt();
+        System.out.println("Enter size of array: ");
+        int n=sc.nextInt();
         int[] a = new int[n];
+        System.out.println("Enter array elements: ");
         for(int i=0; i<n; i++) {
-            a[i] = sc.nextInt();
+            a[i]=sc.nextInt();
         }
-        moveZeroesToEnd(a);
-        for(int x: a) {
-            System.out.print(x+" ");
+        rotateRightByK(a,k);
+        for(int i=0; i<n; i++) {
+            System.out.print(a[i]+" ");
         }
     }
 }
