@@ -1,4 +1,3 @@
-import java.util.*;
 
 public class Main5 {
 
@@ -12,7 +11,7 @@ public class Main5 {
         }
         long maxSum=sum;
         for(int i=1; i<=arr.length-k; i++) {
-            sum += arr[i+k-1] - arr[i-1];
+            sum = sum + arr[i+k-1] - arr[i-1];
             if(sum>maxSum) {
                 maxSum=sum;
             }
