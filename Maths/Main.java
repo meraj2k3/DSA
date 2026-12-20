@@ -60,18 +60,23 @@ public class Main {
     }
 
     static boolean isArmstrong(int n) {
-        long sum = 0;
+        if(n<0) return false;
+        if(n == 0) return true;
         int count=0;
         int copy = n;
         while(copy != 0) {
             count++;
             copy/=10;
         }
+        long sum = 0;
         copy = n;
         while(copy != 0) {
             int digit = copy%10;
-            long res = (long)(Math.pow(digit, count));//res might overflow for 9^10 edge case
-            sum = sum + res;
+            long power = 1;
+            for (int i = 0; i < count; i++) {
+                power *= digit;
+            }
+            sum = sum + power;
             copy /= 10;
         }
         return sum == n;
