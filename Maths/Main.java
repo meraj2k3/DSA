@@ -1,4 +1,4 @@
-import java.util.*;
+import java.io.*;
 
 public class Main {
 
@@ -32,10 +32,97 @@ public class Main {
         return lcm;
     }
 
-    public static void main(String[] args) {
-        Scanner sc=new Scanner(System.in);
-        int num1=sc.nextInt();
-        int num2=sc.nextInt();
-        System.out.println(gcd(num1,num2));
+    static long reverse(int n) {
+        long copy = Math.abs((long)n);
+        long rev=0;
+        // int copy = n;
+        while(copy != 0) {
+            int digit = (int)(copy%10);
+            rev = 10*rev + digit;
+            copy = copy/10;
+        }
+        if(n<0) {
+            rev = (-rev);
+        }
+        return rev;
+    }
+
+    static boolean isPalindrome(int n) {
+        if(n<0 || ((n!=0) && (n%10)==0)) return false;
+        long rev=0;
+        int copy = n;
+        while(copy != 0) {
+            int digit = copy%10;
+            rev = 10*rev + digit;
+            copy /= 10;
+        }
+        return (rev == n);
+    }
+
+    static boolean isArmstrong(int n) {
+        long sum = 0;
+        int count=0;
+        int copy = n;
+        while(copy != 0) {
+            count++;
+            copy/=10;
+        }
+        copy = n;
+        while(copy != 0) {
+            int digit = copy%10;
+            long res = (long)(Math.pow(digit, count));//res might overflow for 9^10 edge case
+            sum = sum + res;
+            copy /= 10;
+        }
+        return sum == n;
+    }
+
+    static boolean isPrime(int n) {
+        for(int i=2; i<=n/i; i++) {
+            if(n%i == 0) return false;
+        }
+        return true;
+    }
+
+    static void countPrimes(int n) {
+        if(n<=1) {
+            System.out.println(0);
+            return;
+        }
+        int count = 0;
+        boolean[] isComposite = new boolean[n+1];
+        StringBuilder sb = new StringBuilder();
+        for(int i=2; i<=n; i++) {
+            if(!isComposite[i]) {
+                count++;
+                sb.append(i).append(" ");
+
+                //Option 1 for ensuring i*i overflow safety:
+                //using an if condition guard for inner loop
+                // if(i <= n/i) {
+                //     for(int j=i*i; j<=n; j++) {
+                //         isComposite[j] = true;
+                //     }
+                // }
+
+                //Option 2 for i*i overflow safety:
+                //casting i*i before calculating the square and storing it in long j
+                //and then casting j to int in the index.
+                for(long j=(long)i*i; j<=n; j+=i) {
+                    isComposite[(int)j] = true;
+                }
+            }
+        }
+        if(sb.length()!=0) {
+            sb.setLength(sb.length() - 1);
+        }
+        System.out.println(count);
+        System.out.println(sb);
+    }
+
+    public static void main(String[] args) throws IOException{
+        BufferedReader br=new BufferedReader(new InputStreamReader(System.in));
+        int num=Integer.parseInt(br.readLine().trim());
+        countPrimes(num);
     }
 }
